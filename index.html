@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>こくふ日和｜鳥取市国府町 おでかけマップ</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root{--ink:#29352f;--muted:#758079;--paper:#fffdf8;--cream:#fff8ec;--coral:#ff806b;--peach:#ffe0d1;--mint:#dff3e6;--green:#58997b;--lilac:#ebe5fa;--yellow:#ffe6a2;--line:#eee9df;--shadow:0 16px 44px #34453814}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer} .app{max-width:1500px;margin:0 auto;padding:24px 28px 32px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:17px;background:#ffd8b9;display:grid;place-items:center;font-size:26px;box-shadow:inset 0 -3px #f4c19b}.eyebrow{color:#d3785d;font-size:11px;letter-spacing:.15em;font-weight:800;margin-bottom:2px}.brand h1{font-size:24px;margin:0;letter-spacing:.02em}.brand p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+    .map-switch{display:flex;gap:5px;padding:5px;border-radius:18px;background:#fff;box-shadow:0 5px 20px #33311a0c}.map-switch button{border:0;border-radius:13px;padding:11px 17px;background:transparent;font-size:13px;font-weight:800;color:#788079;transition:.2s}.map-switch button.active{background:#f9e7ca;color:#684e30;box-shadow:0 2px 5px #30231112}
+    .intro{display:flex;align-items:end;justify-content:space-between;margin:8px 2px 15px;gap:20px}.intro h2{font-size:19px;margin:0 0 4px}.intro p{font-size:12px;color:var(--muted);margin:0}.weather-note{background:#fff;border:1px solid #f0eadd;border-radius:99px;padding:8px 13px;color:#788079;font-size:11px;white-space:nowrap}
+    .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.route-btn{display:flex;align-items:center;text-align:left;gap:12px;padding:12px 15px;border:1px solid transparent;border-radius:19px;background:#fff;box-shadow:0 4px 14px #3445380a;transition:.2s}.route-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.route-btn.active{border-color:#f1aa8c;background:#fff3eb}.route-emoji{width:41px;height:41px;border-radius:14px;background:#fff0d3;display:grid;place-items:center;font-size:21px;flex:none}.route-btn:nth-child(2) .route-emoji{background:#e5f4e9}.route-btn:nth-child(3) .route-emoji{background:#eee9fa}.route-title{font-size:14px;font-weight:850;display:block}.route-sub{font-size:10px;color:var(--muted);margin-top:3px;display:block}
+    .content{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:stretch}.map-card,.side-card{border-radius:25px;background:#fff;box-shadow:var(--shadow);overflow:hidden}.map-card{position:relative;min-height:550px}.map-topline{position:absolute;z-index:500;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}.map-badge,.map-hint{background:#fffdf2ed;border:1px solid #fff;border-radius:99px;padding:8px 12px;font-size:10px;font-weight:800;box-shadow:0 5px 16px #36423812;pointer-events:auto}.map-hint{font-weight:600;color:#68756d}#map{height:550px;width:100%;background:#e9f4e9}.leaflet-container{font-family:inherit}.leaflet-tile{filter:saturate(.78) sepia(.08) brightness(1.03)}.leaflet-control-zoom a{color:#405448!important;border:0!important}.leaflet-control-zoom{border:0!important;box-shadow:0 4px 15px #34453826!important;border-radius:12px!important;overflow:hidden}.leaflet-control-attribution{font-size:9px!important;background:#ffffffcc!important}
+    .side-card{display:flex;flex-direction:column;min-height:550px}.side-head{padding:19px 19px 13px;border-bottom:1px solid var(--line)}.side-kicker{font-size:10px;font-weight:900;letter-spacing:.12em;color:#c9795e}.side-head-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}.side-head h3{font-size:17px;margin:0}.duration{font-size:11px;font-weight:800;color:#65766b;background:#ecf5eb;padding:6px 9px;border-radius:99px}.timeline{padding:7px 16px 14px;overflow:auto;max-height:397px;flex:1}.timeline-item{position:relative;display:grid;grid-template-columns:31px 1fr;gap:8px;padding:10px 2px 8px;cursor:pointer;border-radius:12px}.timeline-item:hover{background:#faf8f1}.timeline-item:not(:last-child):before{content:"";position:absolute;left:16px;top:38px;bottom:-4px;border-left:2px dashed #d9e3d8}.step{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f8e7d5;color:#75563c;font-size:12px;font-weight:900;border:2px solid #fff}.timeline-item:nth-child(even) .step{background:#e2f1e7;color:#426c55}.step-content{min-width:0;padding-top:1px}.step-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.step-name{font-size:12px;font-weight:850;line-height:1.4}.step-time{color:#89938a;font-size:9px;white-space:nowrap;padding-top:2px}.step-tag{font-size:9px;color:#9a7766;margin-top:3px}.all-spots{padding:13px 18px 18px;background:#fffaf1;border-top:1px solid var(--line)}.all-spots h4{font-size:11px;margin:0 0 9px}.spot-chips{display:flex;flex-wrap:wrap;gap:6px}.spot-chip{border:1px solid #ece7dc;border-radius:99px;background:#fff;padding:6px 9px;font-size:10px;color:#657168}.spot-chip:hover{border-color:#efaa8b;color:#a45d43}
+    .map-pin{width:38px;height:44px;position:relative;filter:drop-shadow(0 3px 3px #34453842)}.map-pin:before{content:"";position:absolute;width:30px;height:30px;left:4px;top:0;border:3px solid white;border-radius:50% 50% 50% 7px;transform:rotate(-45deg);background:#ff9a7e}.map-pin span{position:absolute;z-index:1;inset:2px 0 auto;text-align:center;font-size:15px;line-height:27px}.map-pin .num{position:absolute;right:-1px;top:-4px;border:2px solid white;border-radius:50%;width:17px;height:17px;line-height:13px;background:#3c6653;color:#fff;font-size:9px;font-weight:900}.map-pin.muted{opacity:.66;transform:scale(.87)}
+    .modal-backdrop{position:fixed;inset:0;background:#17251db3;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(430px,100%);border-radius:25px;background:var(--paper);overflow:hidden;box-shadow:0 28px 90px #10211666;animation:rise .22s ease}@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}.modal-photo{height:215px;position:relative;background-size:cover;background-position:center;display:flex;align-items:end;padding:15px}.photo-caption{font-size:10px;font-weight:800;background:#ffffffd9;border-radius:99px;padding:6px 10px;color:#526057}.modal-close{position:absolute;right:12px;top:12px;border:0;width:34px;height:34px;border-radius:50%;background:#fff;color:#445148;font-size:20px}.modal-body{padding:18px 20px 21px}.modal-tag{font-size:10px;color:#cb785c;font-weight:900;letter-spacing:.1em}.modal-body h3{margin:5px 0 10px;font-size:21px}.comment{font-size:13px;line-height:1.8;margin:0;color:#526057}.move-box{margin-top:15px;border-radius:15px;background:#edf5eb;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;font-size:11px}.move-box strong{font-size:12px;color:#426e56}.modal-coordinates{font-size:9px;color:#969e97;margin-top:11px}.sources{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:10px;line-height:1.7;color:#728078}.source-links{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:3px}.sources a{color:#4c8467;text-decoration:underline;text-underline-offset:2px}.footer-note{text-align:center;font-size:10px;line-height:1.8;color:#8b928a;margin:17px 0 0}.footer-note a{color:#5c8a70}
+    @media(max-width:850px){.app{padding:16px 14px 26px}.content{grid-template-columns:1fr}.map-card{min-height:420px}#map{height:420px}.side-card{min-height:0}.timeline{max-height:310px}.routes{gap:7px}.route-btn{padding:10px 9px;gap:8px}.route-emoji{width:35px;height:35px;font-size:18px}.route-title{font-size:12px}.route-sub{display:none}}
+    @media(max-width:560px){.app{padding:13px 11px 22px}header{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:13px}.brand h1{font-size:21px}.brand-mark{width:42px;height:42px}.map-switch{width:100%}.map-switch button{flex:1;padding:10px 5px;font-size:12px}.intro{align-items:flex-start;margin-top:3px}.intro h2{font-size:16px}.intro p{max-width:230px;line-height:1.6}.weather-note{font-size:9px;padding:7px 9px}.routes{grid-template-columns:1fr;gap:7px;margin-bottom:11px}.route-btn{padding:8px 11px}.route-sub{display:block}.map-card{border-radius:21px;min-height:54vh}#map{height:54vh;min-height:355px;max-height:520px}.map-topline{top:10px;left:9px;right:9px}.map-hint{font-size:9px}.map-badge{font-size:9px}.side-card{border-radius:21px}.side-head{padding:16px 16px 11px}.timeline{max-height:300px}.footer-note{font-size:9px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">🍮</div><div><div class="eyebrow">KOKUFU, TOTTORI · WEEKEND GUIDE</div><h1>こくふ日和</h1><p>気になる景色に、会いにいこう。</p></div></div>
+      <div class="map-switch" role="group" aria-label="地図の表示切替">
+        <button id="illustratedBtn" class="active" type="button">🎨 イラスト風マップ</button>
+        <button id="realBtn" type="button">🗺️ リアル地図</button>
+      </div>
+    </header>
+    <div class="intro"><div><h2>今日はどんな国府町に出会う？</h2><p>自然も歴史も、寄り道しながら楽しもう。</p></div><div class="weather-note">📍 鳥取市・国府町</div></div>
+    <nav class="routes" aria-label="おすすめコース">
+      <button class="route-btn active" data-route="photo" type="button"><span class="route-emoji">📸</span><span><span class="route-title">映えスポット巡り</span><span class="route-sub">景色とフォトジェニックな寄り道</span></span></button>
+      <button class="route-btn" data-route="nature" type="button"><span class="route-emoji">🌿</span><span><span class="route-title">自然リフレッシュ</span><span class="route-sub">水音と緑に癒やされるコース</span></span></button>
+      <button class="route-btn" data-route="history" type="button"><span class="route-emoji">⛩️</span><span><span class="route-title">歴史・パワースポット</span><span class="route-sub">古代の因幡と神社をめぐる</span></span></button>
+    </nav>
+    <main class="content">
+      <section class="map-card" aria-label="国府町の地図">
+        <div class="map-topline"><span class="map-badge" id="mapModeLabel">🖍️ こくふのイラストマップ</span><span class="map-hint">ピンをタップしてスポットを見る</span></div>
+        <div id="map" role="application" aria-label="スポットとコースの地図"></div>
+      </section>
+      <aside class="side-card">
+        <div class="side-head"><div class="side-kicker">YOUR LITTLE TRIP</div><div class="side-head-row"><h3 id="courseName">📸 映えスポット巡り</h3><span class="duration" id="courseDuration">約2時間</span></div></div>
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+        <div class="all-spots"><h4>国府町のスポット</h4><div class="spot-chips" id="spotChips"></div></div>
+      </aside>
+    </main>
+    <p class="footer-note">地図のピン・ルート線は位置関係を示すガイドです。実際の道路経路・所要時間とは異なります。<br>リアル地図 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> ／ スポット位置参考：<a href="https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html" target="_blank" rel="noreferrer">国土交通省 殿ダム周辺のご案内</a>、鳥取市・CODH資料</p>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="modal"><div class="modal-photo" id="modalPhoto"><span class="photo-caption">PHOTO SPOT · 画像はあとから差し替えできます</span><button class="modal-close" id="modalClose" aria-label="閉じる" type="button">×</button></div><div class="modal-body"><div class="modal-tag" id="modalTag"></div><h3 id="modalTitle"></h3><p class="comment" id="modalComment"></p><div class="move-box"><span>前のスポットから</span><strong id="modalMove"></strong></div><div class="modal-coordinates" id="modalCoords"></div><div class="sources"><strong>出典・位置情報</strong><div class="source-links" id="modalSources"></div></div></div></article></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // スポット追加・編集はこの配列を変更してください。
+    // lat/lng は地図上の位置、imagePath に写真を置くとプレースホルダーと入れ替わります。
+    // imagePath は例として images/amedaki.jpg のような相対パスを指定します。
+    const spots = [
+      {id:'manyo',name:'因幡万葉歴史館',short:'万葉歴史館',lat:35.472792,lng:134.274692,emoji:'📜',category:'文化・歴史',imagePath:'images/manyo.jpg',comment:'万葉の世界にタイムスリップ。回廊や庭園もじっくり撮りたい📷 #万葉ロマン #和の映え',move:'車で約10分',sources:[{label:'公式・アクセス',url:'https://www.tbz.or.jp/inaba-manyou/guide/access/'},{label:'地図位置（国土交通省）',url:'https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html'}]},
+      {id:'kokufu',name:'因幡国庁跡',short:'因幡国庁跡',lat:35.475114,lng:134.266121,emoji:'🏺',category:'古代の史跡',imagePath:'images/kokufu-ato.jpg',comment:'ここが昔の因幡の政治の中心地！広い空の下で古代に思いをはせてみて。 #古代散歩 #歴史好き',move:'自転車で約8分',sources:[{label:'史跡の解説（因幡万葉歴史館）',url:'https://www.tbz.or.jp/inaba-manyou/area/431/'},{label:'地図位置（国土交通省）',url:'https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html'}]},
+      {id:'ube',name:'宇倍神社',short:'宇倍神社',lat:35.481157,lng:134.268746,emoji:'⛩️',category:'神社・パワースポット',imagePath:'images/ube-jinja.jpg',comment:'石段を上がった先に、すっと心が整う空気。参拝のあとは境内をゆっくり。 #因幡国一宮 #パワスポ',move:'車で約7分',sources:[{label:'神社公式・参拝案内',url:'https://www.ubejinja.or.jp/new-sampai/'},{label:'住所・地図位置（国土交通省）',url:'https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html'}]},
+      {id:'kajiyama',name:'梶山古墳',short:'梶山古墳',lat:35.451468,lng:134.294614,emoji:'🪨',category:'古墳・史跡',imagePath:'images/kajiyama.jpg',comment:'全国的にも珍しい彩色壁画で知られる古墳。静かな丘で古代の謎を感じよう。 #古墳さんぽ #ミステリー',move:'車で約12分',sources:[{label:'史跡の解説（鳥取市公式）',url:'https://www.city.tottori.lg.jp/page/6705.html'},{label:'地図位置（CODH・日本歴史地名大系）',url:'https://geoshape.ex.nii.ac.jp/nrct-poi/resource/32/320000028000.html'}]},
+      {id:'tono',name:'殿ダム交流館',short:'殿ダム交流館',lat:35.447354,lng:134.338214,emoji:'💧',category:'自然・景観',imagePath:'images/tono-dam.jpg',comment:'山に囲まれたダム湖は開放感たっぷり。水辺の景色を眺めて深呼吸！ #ダム絶景 #水辺リセット',move:'車で約20分',sources:[{label:'施設・住所・地図位置（国土交通省）',url:'https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html'},{label:'殿ダム公式案内（国土交通省）',url:'https://www.cgr.mlit.go.jp/tottori/tono/'}]},
+      {id:'amedaki',name:'雨滝',short:'雨滝',lat:35.478233,lng:134.404581,emoji:'💦',category:'滝・自然',imagePath:'images/amedaki.jpg',comment:'日本の滝百選にも選ばれた名瀑。水しぶきと森の音でリフレッシュ！ #雨滝 #マイナスイオン',move:'車で約25分',sources:[{label:'観光案内（鳥取市観光サイト公式）',url:'https://www.torican.jp/spot/detail_1015.html'},{label:'地図位置（OpenStreetMap）',url:'https://www.openstreetmap.org/?mlat=35.478233&mlon=134.404581#map=16/35.478233/134.404581'}]}
+    ];
+    // 各コースは spots の id を巡る順で記載。move はそのスポットに到着するまでの目安時間です。
+    const courses={
+      photo:{title:'📸 映えスポット巡り',duration:'約2時間',ids:['manyo','ube','amedaki']},
+      nature:{title:'🌿 自然リフレッシュ',duration:'約2時間',ids:['tono','amedaki','kajiyama']},
+      history:{title:'⛩️ 歴史・パワースポット',duration:'約1時間30分',ids:['ube','manyo','kokufu','kajiyama']}
+    };
+    const spotById=id=>spots.find(s=>s.id===id);
+    const map=L.map('map',{zoomControl:true,scrollWheelZoom:false,preferCanvas:true});
+    const realLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+    const illustratedLayer=L.layerGroup();
+    let overlay=null, activeCourse='photo', selectedSpot=null, realMode=false;
+    const markerLayer=L.layerGroup().addTo(map);
+    let routeLine=null;
+    const pinMarkers=new Map();
+    const allBounds=L.latLngBounds(spots.map(s=>[s.lat,s.lng]));
+    map.fitBounds(allBounds.pad(.18));
+    
+    // 実座標の範囲に地形イラストを割り当てるSVG。ピンとルートは通常のLeafletレイヤーなので両モードで同じ場所に重なります。
+    function makeIllustration(){
+      const b=allBounds.pad(.18), west=b.getWest(), east=b.getEast(), south=b.getSouth(), north=b.getNorth();
+      const xy=(lat,lng)=>[((lng-west)/(east-west)*1000).toFixed(1),((north-lat)/(north-south)*700).toFixed(1)];
+      const routePoints=['manyo','ube','kajiyama','tono','amedaki'].map(id=>{const s=spotById(id),p=xy(s.lat,s.lng);return p.join(',')}).join(' ');
+      const river=['tono','amedaki'].map(id=>{const s=spotById(id),p=xy(s.lat,s.lng);return p.join(',')}).join(' ');
+      const hills=[...Array(13)].map((_,i)=>{const x=i*88-45,y=92+(i%4)*27,r=74+(i%3)*23;return `<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#d6edcf':'#cde7c6'}" opacity=".8"/>`}).join('');
+      const trees=[...Array(27)].map((_,i)=>{const x=(i*173+87)%980,y=(i*113+190)%650;return `<g transform="translate(${x} ${y})"><circle r="13" fill="${i%2?'#8fbd91':'#a4c99a'}"/><circle cy="-7" r="10" fill="${i%2?'#9dc99b':'#b4d6a5'}"/><rect x="-2" y="8" width="4" height="8" rx="2" fill="#bd9972"/></g>`}).join('');
+      const roads=routePoints;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#eff7dc"/><stop offset="1" stop-color="#fff2d9"/></linearGradient></defs><rect width="1000" height="700" fill="url(#bg)"/>${hills}<path d="M0 505 Q210 420 430 492 T1000 445 V700 H0Z" fill="#dcefd4"/><path d="M0 580 Q240 515 450 565 T1000 530 V700 H0Z" fill="#f5e9cb" opacity=".85"/><path d="M${river.replaceAll(' ',',')}" fill="none" stroke="#a9dce0" stroke-width="28" stroke-linecap="round" opacity=".88"/><path d="M${river.replaceAll(' ',',')}" fill="none" stroke="#d9f3ee" stroke-width="7" stroke-linecap="round"/><polyline points="${roads}" fill="none" stroke="#fffdf4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${roads}" fill="none" stroke="#e2cba6" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round"/>${trees}<g fill="#647c64" font-family="sans-serif" font-weight="700" font-size="19" opacity=".8"><text x="72" y="155">里山エリア</text><text x="255" y="520">国府のまち</text><text x="710" y="390">山あいの水辺</text></g><g fill="#fff" opacity=".35"><circle cx="145" cy="264" r="4"/><circle cx="806" cy="138" r="5"/><circle cx="584" cy="321" r="3"/><circle cx="901" cy="540" r="4"/></g></svg>`;
+      return {svg,bounds:[[north,west],[south,east]]};
+    }
+    function showIllustration(){if(overlay)illustratedLayer.removeLayer(overlay);const art=makeIllustration();overlay=L.svgOverlay(new DOMParser().parseFromString(art.svg,'image/svg+xml').documentElement,art.bounds,{interactive:false,opacity:1});illustratedLayer.addLayer(overlay);illustratedLayer.addTo(map)}
+    showIllustration();
+    function iconFor(spot,order,active){return L.divIcon({className:'',html:`<div class="map-pin ${active?'':'muted'}"><span>${spot.emoji}</span>${order?`<b class="num">${order}</b>`:''}</div>`,iconSize:[38,44],iconAnchor:[19,40],popupAnchor:[0,-38]})}
+    function drawMap(){
+      const ids=courses[activeCourse].ids; markerLayer.clearLayers();pinMarkers.clear();
+      spots.forEach(s=>{const n=ids.indexOf(s.id);const marker=L.marker([s.lat,s.lng],{icon:iconFor(s,n>=0?n+1:null,n>=0),keyboard:true,title:s.name}).addTo(markerLayer);marker.on('click',()=>openSpot(s));pinMarkers.set(s.id,marker)});
+      if(routeLine)map.removeLayer(routeLine);
+      routeLine=L.polyline(ids.map(id=>{const s=spotById(id);return [s.lat,s.lng]}),{color:realMode?'#e77e66':'#e67b68',weight:4,opacity:.9,dashArray:'7 10',lineCap:'round'}).addTo(map);
+      routeLine.bringToFront();
+    }
+    function renderTimeline(){const course=courses[activeCourse];document.querySelectorAll('.route-btn').forEach(b=>b.classList.toggle('active',b.dataset.route===activeCourse));document.getElementById('courseName').textContent=course.title;document.getElementById('courseDuration').textContent=course.duration;
+      document.getElementById('timeline').innerHTML=course.ids.map((id,i)=>{const s=spotById(id);return `<div class="timeline-item" data-id="${s.id}" tabindex="0"><span class="step">${i+1}</span><div class="step-content"><div class="step-top"><span class="step-name">${s.emoji} ${s.name}</span><span class="step-time">${i===0?'START':s.move}</span></div><div class="step-tag">${s.category}</div></div></div>`}).join('');
+      document.querySelectorAll('.timeline-item').forEach(el=>{const select=()=>focusSpot(spotById(el.dataset.id));el.addEventListener('click',select);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}})});
+      document.getElementById('spotChips').innerHTML=spots.map(s=>`<button class="spot-chip" type="button" data-id="${s.id}">${s.emoji} ${s.short}</button>`).join('');document.querySelectorAll('.spot-chip').forEach(el=>el.addEventListener('click',()=>focusSpot(spotById(el.dataset.id))));
+    }
+    function focusSpot(s){if(!s)return;map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),13),{duration:.65});setTimeout(()=>pinMarkers.get(s.id)?.fire('click'),450)}
+    function placeholderSvg(s){const palette=s.id==='amedaki'?['#c8e8dc','#77b8a7','#e7f3df']:s.id==='manyo'?['#f5d7c4','#c68668','#f8ead2']:s.id==='ube'?['#e8dff4','#a695c9','#f3e8dc']:['#d9ead1','#8cae85','#f7e7c6'];const [a,b,c]=palette;return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="800" height="430" fill="url(#a)"/><circle cx="650" cy="95" r="47" fill="#fff8d6" opacity=".8"/><path d="M0 320 Q130 180 260 290 T530 245 T800 280 V430 H0Z" fill="${b}" opacity=".65"/><path d="M0 355 Q180 270 340 330 T800 300 V430 H0Z" fill="${b}"/><text x="400" y="235" text-anchor="middle" font-size="94">${s.emoji}</text><text x="400" y="385" text-anchor="middle" font-family="sans-serif" font-size="27" fill="#fff" font-weight="700">${s.name}</text></svg>`)}`}
+    function openSpot(s){selectedSpot=s;const photo=document.getElementById('modalPhoto');photo.style.backgroundImage=`url("${placeholderSvg(s)}")`;if(s.imagePath){const probe=new Image();probe.onload=()=>{if(selectedSpot===s)photo.style.backgroundImage=`url("${s.imagePath}")`};probe.src=s.imagePath}document.getElementById('modalTag').textContent=s.category.toUpperCase();document.getElementById('modalTitle').textContent=s.name;document.getElementById('modalComment').textContent=s.comment;const order=courses[activeCourse].ids.indexOf(s.id);document.getElementById('modalMove').textContent=order===0?'コースのスタート地点':s.move;document.getElementById('modalCoords').textContent=`${s.lat.toFixed(6)}, ${s.lng.toFixed(6)} · 位置データは地図案内用`;const sourceList=document.getElementById('modalSources');sourceList.replaceChildren();(s.sources||[]).forEach(item=>{const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.label;sourceList.appendChild(a)});document.getElementById('modalBackdrop').classList.add('open')}
+    function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+    document.getElementById('modalClose').addEventListener('click',closeModal);document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+    document.querySelectorAll('.route-btn').forEach(b=>b.addEventListener('click',()=>{activeCourse=b.dataset.route;renderTimeline();drawMap();map.fitBounds(allBounds.pad(.18))}));
+    function setMode(real){realMode=real;document.getElementById('illustratedBtn').classList.toggle('active',!real);document.getElementById('realBtn').classList.toggle('active',real);document.getElementById('mapModeLabel').textContent=real?'🗺️ 国府町のリアル地図':'🖍️ こくふのイラストマップ';if(real){map.removeLayer(illustratedLayer);realLayer.addTo(map)}else{map.removeLayer(realLayer);illustratedLayer.addTo(map)}drawMap()}
+    document.getElementById('illustratedBtn').addEventListener('click',()=>setMode(false));document.getElementById('realBtn').addEventListener('click',()=>setMode(true));
+    renderTimeline();drawMap();
+  </script>
+</body>
+</html>
