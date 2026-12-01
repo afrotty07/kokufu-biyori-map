@@ -15,7 +15,18 @@ GitHub Pages で公開する、HTML / CSS / JavaScript と Leaflet.js の観光�
 | 殿ダム交流館 | [国土交通省・殿ダム周辺の案内](https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html)、[殿ダム公式案内](https://www.cgr.mlit.go.jp/tottori/tono/) | [国土交通省・殿ダム周辺の案内](https://www.cgr.mlit.go.jp/tottori/tono/html/kankou.html) |
 | 雨滝 | [鳥取市観光サイト公式・雨滝](https://www.torican.jp/spot/detail_1015.html) | [OpenStreetMap の雨滝位置](https://www.openstreetmap.org/?mlat=35.478233&mlon=134.404581#map=16/35.478233/134.404581) |
 
-> 移動時間と巡回線はモデルコース用の目安です。実際の道路経路、交通状況、所要時間を保証しません。雨滝など自然地の立入状況は訪問前に公式案内で確認してください。
+## 掲載写真のクレジットとライセンス
+
+写真はWikimedia Commonsのファイルを縮小してローカル掲載しています。各詳細カードの写真下部に撮影者、ライセンス、元ファイルへのリンクを表示しています。CC BY写真は出典とライセンスをリンクし、縮小掲載であることを記しています。CC0・パブリックドメイン写真も撮影者と出典を任意で表示しています。
+
+| スポット | 写真・撮影者 | ライセンス・元ファイル |
+| --- | --- | --- |
+| 因幡万葉歴史館 | KASEI — `images/manyo.jpg` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:Inaba-manyo-rekishikan.jpg) |
+| 因幡国庁跡 | Saigen Jiro — `images/kokufu.jpg` | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:Inaba_Kokucho_Site,_seiden_and_koden-1.jpg) |
+| 宇倍神社 | nnh — `images/ube.jpg` | パブリックドメイン · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:Ube_Shrine_shaden.jpeg) |
+| 梶山古墳 | Saigen Jiro — `images/kajiyama.jpg` | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:Kajiyama_Kofun,_entrance.jpg) |
+| 殿ダム | tomoha — `images/tono.jpg` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E3%81%84%E3%83%80%E3%83%A0_-_panoramio.jpg) |
+| 雨滝 | かるちる — `images/amedaki.jpg` | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Wikimedia Commons の元ファイル](https://commons.wikimedia.org/wiki/File:Amedaki_Falls_No.2.jpg) |
 
 ## 地図ライブラリ・地図データ
 
@@ -25,3 +36,7 @@ GitHub Pages で公開する、HTML / CSS / JavaScript と Leaflet.js の観光�
 ## 写真の差し替え
 
 `index.html` の `spots` 配列にある `imagePath` を変更し、画像ファイルをその相対パスへ置いてください。写真がまだない場合は、ページ内で生成するプレースホルダーが表示されます。
+
+## コース案内について
+
+移動時間と巡回線はモデルコース用の目安です。実際の道路経路、交通状況、所要時間を保証しません。雨滝など自然地の立入状況は訪問前に公式案内で確認してください。
